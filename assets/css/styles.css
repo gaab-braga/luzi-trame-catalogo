@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Luzi Trame — Coleção Terracota
+   Folha de estilos principal
+   ========================================================================== */
+
+:root {
+    --bg-color: #FAF6F3;
+    --surface-color: #FFFFFF;
+    --text-dark: #3B2A25;
+    --text-light: #7A6963;
+    --terracotta: #A44C3A;
+    --terracotta-hover: #8A3D2D;
+    --border-color: #E8DCCF;
+    --image-bg: #EFEBE7;
+
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- ACESSIBILIDADE --- */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 2000;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--terracotta);
+    color: var(--surface-color);
+    text-decoration: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+}
+
+/* --- NAVBAR FIXA --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 2rem;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    background: transparent;
+}
+
+.navbar.scrolled {
+    background-color: var(--surface-color);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(164, 76, 58, 0.05);
+}
+
+.navbar-brand {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--surface-color);
+    transition: color 0.4s ease;
+}
+
+.navbar.scrolled .navbar-brand {
+    color: var(--terracotta);
+}
+
+/* --- HERO CAROUSEL --- */
+.hero {
+    position: relative;
+    height: 75vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--text-dark);
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    visibility: hidden;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    z-index: 1;
+    visibility: visible;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    transition: transform 7s ease-out;
+}
+
+.hero-slide.active .hero-bg {
+    transform: scale(1); /* Efeito suave de Zoom (Ken Burns) */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(59, 42, 37, 0.2) 0%, rgba(164, 76, 58, 0.4) 100%);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    color: var(--surface-color);
+    padding: 0 2rem;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 1s ease 0.6s;
+}
+
+.hero-slide.active .hero-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.hero-content h1,
+.hero-content .hero-title {
+    font-family: var(--font-title);
+    font-size: 4rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hero-content p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero-indicators {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 12px;
+}
+
+.indicator {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background-color: var(--surface-color);
+    transform: scale(1.5);
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.category-section {
+    margin-bottom: 5rem;
+}
+
+.category-title {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-dark);
+    position: relative;
+}
+
+.category-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: var(--terracotta);
+    margin: 1rem auto 0;
+}
+
+/* --- GRID DE PRODUTOS --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 4rem 2rem;
+    align-items: start; /* Impede que o grid estique cards vizinhos */
+}
+
+.product-card {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Qualquer foto colocada aqui é cortada para a proporção editorial 3:4,
+   sem distorção — basta salvar a imagem na pasta da categoria. */
+.product-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    background-color: var(--image-bg);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.06);
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+
+.product-name {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+}
+
+.product-price {
+    font-family: var(--font-body);
+    font-weight: 300;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.product-desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* --- DETALHES DO PRODUTO --- */
+.product-details {
+    margin-bottom: 1.5rem;
+    border-top: 1px solid rgba(59, 42, 37, 0.1);
+    border-bottom: 1px solid rgba(59, 42, 37, 0.1);
+}
+
+.details-summary {
+    padding: 1rem 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dark);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.details-summary:hover {
+    color: var(--terracotta);
+}
+
+.details-summary::-webkit-details-marker {
+    display: none;
+}
+
+.details-summary::after {
+    content: '+';
+    font-size: 1.2rem;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+}
+
+details[open] .details-summary::after {
+    transform: rotate(45deg);
+    color: var(--terracotta);
+}
+
+.details-content {
+    padding-bottom: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.details-content ul {
+    list-style-type: none;
+}
+
+.details-content li {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.details-content li::before {
+    content: '—';
+    color: var(--terracotta);
+    margin-right: 8px;
+    font-size: 0.8rem;
+}
+
+/* --- BOTÃO WHATSAPP --- */
+.btn-whatsapp {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: transparent;
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 0.9rem;
+    border: 1px solid var(--text-dark);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.4s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--surface-color);
+}
+
+/* --- FOOTER --- */
+.footer {
+    border-top: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.footer-contact {
+    display: inline-block;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid var(--text-dark);
+    transition: all 0.4s ease;
+    margin-bottom: 1.5rem;
+}
+
+.footer-contact:hover {
+    background-color: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--surface-color);
+}
+
+.footer-copy {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+/* --- NOSCRIPT --- */
+.noscript-warning {
+    display: block;
+    padding: 2rem;
+    text-align: center;
+    background-color: var(--terracotta);
+    color: var(--surface-color);
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 768px) {
+    .hero-content h1,
+    .hero-content .hero-title { font-size: 2.5rem; letter-spacing: 2px; }
+    .hero-content p { font-size: 0.85rem; }
+    .hero { height: 60vh; }
+    .navbar { padding: 1rem; }
+    .product-grid { gap: 1.5rem; }
+    .category-title { font-size: 1.8rem; }
+}
+
+/* --- MOVIMENTO REDUZIDO (acessibilidade) --- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-bg,
+    .hero-slide.active .hero-bg {
+        transform: none;
+    }
+}

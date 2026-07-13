@@ -1,0 +1,12 @@
+# Sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editores / ferramentas locais
+.vscode/
+.idea/
+.claude/
+
+# Dependências (caso o projeto evolua)
+node_modules/
