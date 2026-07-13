@@ -81,7 +81,7 @@
                 const src = escapeHTML(resolveImage(slide.img, "hero"));
                 const isFirst = index === 0;
                 return `
-                    <div class="hero-slide${isFirst ? " active" : ""}">
+                    <div class="hero-slide">
                         <img src="${src}" alt="${escapeHTML(slide.title)} — ${escapeHTML(slide.subtitle)}"
                              class="hero-bg" data-fallback
                              ${isFirst ? 'fetchpriority="high"' : 'loading="lazy"'}>
@@ -99,7 +99,7 @@
         const indicatorsHTML = heroSlides
             .map(
                 (slide, index) => `
-                    <button type="button" class="indicator${index === 0 ? " active" : ""}"
+                    <button type="button" class="indicator"
                             data-slide="${index}" aria-label="Ir para o slide ${index + 1}: ${escapeHTML(slide.title)}"></button>`
             )
             .join("");
@@ -109,6 +109,15 @@
             `${slidesHTML}<div class="hero-indicators">${indicatorsHTML}</div>`
         );
         applyImageFallback(hero);
+
+        // Ativa o 1º slide somente após um reflow forçado: assim o navegador
+        // registra o estado inicial (opacity 0, scale 1.05) e as transições de
+        // entrada — fade + Ken Burns — rodam também no carregamento da página.
+        // (Inserir o slide já com .active pula essas animações.)
+        const firstSlide = hero.querySelector(".hero-slide");
+        firstSlide.getBoundingClientRect();
+        firstSlide.classList.add("active");
+        hero.querySelector(".indicator").classList.add("active");
     }
 
     function initCarousel() {
