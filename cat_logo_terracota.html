@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luzi Trame | Coleção Terracota</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FAF6F3;
+            --surface-color: #FFFFFF;
+            --text-dark: #3B2A25;
+            --text-light: #7A6963;
+            --terracotta: #A44C3A;
+            --terracotta-hover: #8A3D2D;
+            --border-color: #E8DCCF;
+            
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- NAVBAR FIXA --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+            background: transparent;
+        }
+        
+        .navbar.scrolled {
+            background-color: var(--surface-color);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(164, 76, 58, 0.05);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--surface-color);
+            transition: color 0.4s ease;
+        }
+
+        .navbar.scrolled .navbar-brand {
+            color: var(--terracotta);
+        }
+
+        /* --- HERO CAROUSEL --- */
+        .hero {
+            position: relative;
+            height: 75vh;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--text-dark);
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.05);
+            transition: transform 7s ease-out;
+        }
+
+        .hero-slide.active .hero-bg {
+            transform: scale(1); /* Efeito suave de Zoom (Ken Burns) */
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(59, 42, 37, 0.2) 0%, rgba(164, 76, 58, 0.4) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: var(--surface-color);
+            padding: 0 2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 1s ease 0.6s;
+        }
+
+        .hero-slide.active .hero-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .hero-content p {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-indicators {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+        }
+
+        .indicator {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background-color: var(--surface-color);
+            transform: scale(1.5);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .category-section {
+            margin-bottom: 5rem;
+        }
+
+        .category-title {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .category-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--terracotta);
+            margin: 1rem auto 0;
+        }
+
+        /* --- GRID DE PRODUTOS (NÍVEL SÊNIOR) --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 4rem 2rem;
+            align-items: start; /* SOLUÇÃO: Impede que o grid estique cards vizinhos */
+        }
+
+        .product-card {
+            background: transparent; /* Remove a caixa branca, integrando ao fundo */
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Envolve a imagem para o efeito de Zoom de grife */
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4; /* Proporção editorial fashion */
+            overflow: hidden;
+            margin-bottom: 1.2rem;
+            background-color: #EFEBE7;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.06); /* Efeito suave ao passar o mouse */
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-name {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--text-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .product-price {
+            font-family: var(--font-body);
+            font-weight: 300;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* --- DETALHES DO PRODUTO (REFINADOS) --- */
+        .product-details {
+            margin-bottom: 1.5rem;
+            border-top: 1px solid rgba(59, 42, 37, 0.1);
+            border-bottom: 1px solid rgba(59, 42, 37, 0.1);
+        }
+
+        .details-summary {
+            padding: 1rem 0;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dark);
+            cursor: pointer;
+            list-style: none; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .details-summary:hover {
+            color: var(--terracotta);
+        }
+
+        .details-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .details-summary::after {
+            content: '+';
+            font-size: 1.2rem;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+        }
+
+        details[open] .details-summary::after {
+            transform: rotate(45deg);
+            color: var(--terracotta);
+        }
+
+        .details-content {
+            padding-bottom: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .details-content ul {
+            list-style-type: none;
+        }
+
+        .details-content li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .details-content li::before {
+            content: '—';
+            color: var(--terracotta);
+            margin-right: 8px;
+            font-size: 0.8rem;
+        }
+
+        /* --- BOTÃO WHATSAPP SÊNIOR --- */
+        .btn-whatsapp {
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            background-color: transparent;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 0.9rem;
+            border: 1px solid var(--text-dark);
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.4s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--terracotta);
+            border-color: var(--terracotta);
+            color: var(--surface-color);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; letter-spacing: 2px; }
+            .hero-content p { font-size: 0.85rem; }
+            .hero { height: 60vh; }
+            .navbar { padding: 1rem; }
+            .product-grid { gap: 1.5rem; }
+            .category-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="navbar-brand">Luzi Trame</div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-slide active">
+            <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1920&q=80" alt="Luzi Trame - Coleção Terracota" class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Luzi Trame</h1>
+                <p>Coleção Exclusiva Terracota</p>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=1920&q=80" alt="Artesanato de Luxo" class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Arte em Fios</h1>
+                <p>Bolsas & Acessórios Artesanais</p>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1920&q=80" alt="Design Minimalista" class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Design Elegante</h1>
+                <p>Feito à mão para você</p>
+            </div>
+        </div>
+
+        <div class="hero-indicators" id="hero-indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+        </div>
+    </header>
+
+    <main id="catalog-container">
+        <!-- O conteúdo será injetado via JavaScript -->
+    </main>
+
+    <script>
+        const WHATSAPP_NUMBER = "5511999999999"; 
+
+        const catalogData = [
+            {
+                category: "Bolsas Clutch",
+                products: [
+                    {
+                        name: "Necessaire Luzi",
+                        price: "R$ 120,00",
+                        desc: "Bolsa compacta com alça de mão no modelo chapado. Possui forro interno em tecido e zíper.",
+                        img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80",
+                        details: [
+                            "Material: Fio náutico premium",
+                            "Medidas: 22cm (L) x 15cm (A)",
+                            "Forro: Tricoline 100% algodão",
+                            "Fecho: Zíper metálico"
+                        ]
+                    },
+                    {
+                        name: "Bolsa Flores",
+                        price: "R$ 329,00",
+                        desc: "Sofisticação e artesanato em uma única peça. Confeccionada com mix de fios acetinados.",
+                        img: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=600&q=80",
+                        details: [
+                            "Material: Fio de malha com acetinado",
+                            "Detalhe: Aplicação de flores em crochê",
+                            "Medidas: 25cm (L) x 18cm (A) x 5cm (P)",
+                            "Alça: Corrente ônix 100cm"
+                        ]
+                    }
+                ]
+            },
+            {
+                category: "Bolsas Pequenas",
+                products: [
+                    {
+                        name: "Bolsa Mocha",
+                        price: "R$ 120,00",
+                        desc: "Feita à mão com fio 100% poliéster. Forrada em tecido, possui alça em trançado espiral.",
+                        img: "https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=600&q=80",
+                        details: [
+                            "Material: 100% Poliéster",
+                            "Medidas: 20cm (L) x 15cm (A)",
+                            "Alça: Trançado espiral 110cm",
+                            "Fecho: Botão magnético interno"
+                        ]
+                    },
+                    {
+                        name: "Bolsa Lover",
+                        price: "R$ 264,00",
+                        desc: "Design exclusivo e contemporâneo, perfeito para composições chiques e minimalistas.",
+                        img: "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=600&q=80",
+                        details: [
+                            "Material: Fio de algodão sustentável",
+                            "Medidas: 24cm (L) x 16cm (A) x 6cm (P)",
+                            "Alça: Mão (15cm) + Ombro removível",
+                            "Ferragens: Douradas com banho anti-oxidação"
+                        ]
+                    }
+                ]
+            },
+            {
+                category: "Bolsas Tote & Premium",
+                products: [
+                    {
+                        name: "Bolsa Tote Boêmia",
+                        price: "R$ 264,00",
+                        desc: "Espaçosa e versátil. Ideal para o dia a dia sem perder a elegância da trama artesanal.",
+                        img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80",
+                        details: [
+                            "Material: Fio rústico e couro ecológico",
+                            "Medidas: 35cm (L) x 30cm (A) x 12cm (P)",
+                            "Bolsos: 2 bolsos internos",
+                            "Capacidade: Notebook até 13 polegadas"
+                        ]
+                    },
+                    {
+                        name: "Bolsa Cielo",
+                        price: "R$ 429,00",
+                        desc: "Nossa peça premium com acabamento impecável, fecho magnético e detalhes estruturados.",
+                        img: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&w=600&q=80",
+                        details: [
+                            "Material: Fio náutico premium acetinado",
+                            "Estrutura: Base rígida em acrílico",
+                            "Medidas: 28cm (L) x 22cm (A) x 10cm (P)",
+                            "Acompanha: Dust bag exclusiva Luzi Trame"
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('catalog-container');
+
+        catalogData.forEach(section => {
+            const sectionEl = document.createElement('section');
+            sectionEl.className = 'category-section';
+
+            const titleEl = document.createElement('h2');
+            titleEl.className = 'category-title';
+            titleEl.textContent = section.category;
+            sectionEl.appendChild(titleEl);
+
+            const gridEl = document.createElement('div');
+            gridEl.className = 'product-grid';
+
+            section.products.forEach(product => {
+                const textMsg = encodeURIComponent(`Olá! Gostaria de encomendar a ${product.name} no valor de ${product.price}.`);
+                const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${textMsg}`;
+
+                // Gera a lista de detalhes se os dados existirem para o produto
+                let detailsListHTML = '';
+                if (product.details && product.details.length > 0) {
+                    const listItems = product.details.map(item => `<li>${item}</li>`).join('');
+                    detailsListHTML = `
+                        <details class="product-details">
+                            <summary class="details-summary">Ver Detalhes</summary>
+                            <div class="details-content">
+                                <ul>
+                                    ${listItems}
+                                </ul>
+                            </div>
+                        </details>
+                    `;
+                }
+
+                // Ajuste na estrutura HTML do card para acomodar o zoom na imagem
+                const cardHTML = `
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="${product.img}" alt="${product.name}" class="product-image" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-header">
+                                <h3 class="product-name">${product.name}</h3>
+                                <span class="product-price">${product.price}</span>
+                            </div>
+                            <p class="product-desc">${product.desc}</p>
+                            ${detailsListHTML}
+                            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                                Encomendar
+                            </a>
+                        </div>
+                    </div>
+                `;
+                gridEl.innerHTML += cardHTML;
+            });
+
+            sectionEl.appendChild(gridEl);
+            container.appendChild(sectionEl);
+        });
+
+        // === LÓGICA DO CARROSSEL HERO ===
+        const slides = document.querySelectorAll('.hero-slide');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            indicators[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slides.length;
+            goToSlide(next);
+        }
+
+        function startSlideShow() {
+            if(slideInterval) clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000); // Muda a cada 6 segundos
+        }
+
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                goToSlide(index);
+                startSlideShow(); // Reseta o tempo ao clicar na bolinha
+            });
+        });
+
+        startSlideShow();
+
+        // === NAVBAR STICKY (Muda de cor no Scroll) ===
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
